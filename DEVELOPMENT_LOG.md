@@ -34,15 +34,43 @@
 - "지금 계속 에러가 반복이 되는데, 근간부터 뜯어고쳐봐."
 
 - ''''거대한 리스크''''
+[plugin:vite:css] [postcss] It looks like you're trying to use `tailwindcss` directly as a PostCSS plugin. The PostCSS plugin has moved to a separate package, so to continue using Tailwind CSS with PostCSS you'll need to install `@tailwindcss/postcss` and update your PostCSS configuration.
+/home/see103/Personalization_Playlist/src/index.css:undefined:null
+    at ot (/home/see103/Personalization_Playlist/node_modules/tailwindcss/dist/lib.js:38:1629)
+    at LazyResult.runOnRoot (/home/see103/Personalization_Playlist/node_modules/postcss/lib/lazy-result.js:361:16)
+    at LazyResult.runAsync (/home/see103/Personalization_Playlist/node_modules/postcss/lib/lazy-result.js:290:26)
+    at LazyResult.async (/home/see103/Personalization_Playlist/node_modules/postcss/lib/lazy-result.js:192:30)
+    at LazyResult.then (/home/see103/Personalization_Playlist/node_modules/postcss/lib/lazy-result.js:436:17)
 
 ### 5일차
 - 기능 간소화 추진.
+- 플러그인 혼동 오류라는 분석을 통해 PortCSS가 꼬이는 오류는 해결.
+- 다시 ai와 디버깅 했으나 또 버그 재발.
+
 
 ### 6일차
+npm install 및 npm start를 반복하며 7일차에 발생한 postcss 및 tailwindcss 설정 오류(500 Internal Server Error)를 해결하기 위해 마지막까지 시도함.
 
+node_modules 삭제 후 재설치, postcss.config.js 파일 재설정 (@tailwindcss/postcss 사용) 등 모든 방법을 동원함.
+
+무위에 그침
 
 ### 7일차
 
+Gemini가 제안한 모든 설정을 시도했으나, CSS 컴파일 에러(index.css 로드 실패)가 해결되지 않음. 이로 인해 앱이 빈 화면으로 렌더링됨.
 
-### 8일차
+마감 기한이 임박하여, 더 이상의 디버깅은 불가능하다고 최종 판단함.
 
+달성한 것: react-youtube 라이브러리 연동, URL 정규식을 통한 ID 추출, LocalStorage를 이용한 상태 관리, 핵심 기능(추가/수동 재생/삭제/재생시간 수정)의 로직(App.jsx)은 완성.
+
+미달성: CSS 로딩 실패로 인한 UI 렌더링 실패.
+
+학습 내용:
+
+AI의 명확한 한계: Gemini CLI는 '기능 로직' 구현(App.jsx)에는 탁월했으나, 복잡하게 꼬인 '환경 설정' 및 '패키지 의존성' 충돌 문제(postcss.config.js, package.json) 해결에는 명확한 한계가 있었음.
+
+환경 설정의 중요성: node_modules와 빌드 도구(Vite, PostCSS)의 설정이 프로젝트의 근간임을 통감함.
+
+문서화의 가치: DEVELOPMENT_LOG.md를 8일간 작성하며, 비록 프로젝트가 기술적으로 실패했더라도 그 '과정'을 기록하는 것이 왜 중요한지 깨달음. 앱은 작동하지 않으나, 8일간의 코딩 기록과 AI 협업 로그는 남음.
+
+최종 소감: 기술적 실패로 인해 좌절감이 크지만, '바이브 코딩'의 엄청난 가능성(로직 구현 속도)과 명확한 한계(환경 설정 디버깅)를 동시에 체험한 실전적인 경험이었음.
