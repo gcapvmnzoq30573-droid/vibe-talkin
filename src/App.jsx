@@ -27,6 +27,7 @@ function App() {
   return (
     <div className="min-h-screen bg-black text-white flex flex-col items-center p-4 sm:p-6 md:p-8 font-sans">
       <div className="w-full max-w-4xl bg-gray-800 rounded-lg shadow-xl p-4 sm:p-6 md:p-8 border border-gray-700">
+        {/* Page Title */}
         <Header title="Vibe Talkin" /> {/* Use the Header component */}
         
         <AddSongForm onAddSong={addSong} />
