@@ -4,6 +4,7 @@ import Player from './components/Player';
 import AddSongForm from './components/AddSongForm';
 import Playlist from './components/Playlist';
 import ErrorMessage from './components/ErrorMessage';
+import Header from './components/Header'; // Import the new Header component
 
 function App() {
   const {
@@ -24,9 +25,9 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white flex flex-col items-center p-4 sm:p-6 md:p-8">
-      <div className="w-full max-w-4xl">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 sm:mb-8 text-center text-blue-400">Vibe Talkin</h1>
+    <div className="min-h-screen bg-black text-white flex flex-col items-center p-4 sm:p-6 md:p-8 font-sans">
+      <div className="w-full max-w-4xl bg-gray-800 rounded-lg shadow-xl p-4 sm:p-6 md:p-8 border border-gray-700">
+        <Header title="Vibe Talkin" /> {/* Use the Header component */}
         
         <AddSongForm onAddSong={addSong} />
 
