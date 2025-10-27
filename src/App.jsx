@@ -38,6 +38,17 @@ function App() {
     setUrl('');
   };
 
+  const deleteSong = (id) => {
+    setPlaylist(playlist.filter(video => video.id !== id));
+  };
+
+  const updateDuration = (id, duration) => {
+    const newPlaylist = playlist.map(video =>
+      video.id === id ? { ...video, duration: parseInt(duration, 10) } : video
+    );
+    setPlaylist(newPlaylist);
+  };
+
   const opts = {
     height: '390',
     width: '640',
@@ -72,14 +83,28 @@ function App() {
 
       <div>
         <h2 className="text-xl font-bold mb-2">Playlist</h2>
-        <ul className="list-disc pl-5">
+        <ul>
           {playlist.map((video) => (
-            <li
-              key={video.id}
-              className="cursor-pointer hover:text-blue-500"
-              onClick={() => setCurrentVideo(video.youtubeId)}
-            >
-              {video.title}
+            <li key={video.id} className="flex items-center mb-2">
+              <span className="flex-grow">{video.title}</span>
+              <input
+                type="number"
+                value={video.duration}
+                onChange={(e) => updateDuration(video.id, e.target.value)}
+                className="w-20 p-1 border rounded mx-2"
+              />
+              <button
+                onClick={() => setCurrentVideo(video.youtubeId)}
+                className="bg-green-500 hover:bg-green-700 text-white font-bold py-1 px-2 rounded mr-2"
+              >
+                Play
+              </button>
+              <button
+                onClick={() => deleteSong(video.id)}
+                className="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-2 rounded"
+              >
+                Delete
+              </button>
             </li>
           ))}
         </ul>
