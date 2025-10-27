@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import YouTube from 'react-youtube';
 
 function App() {
   const [url, setUrl] = useState('');
   const [playlist, setPlaylist] = useState([]);
   const [currentVideo, setCurrentVideo] = useState(null);
+  const timeoutRef = useRef(null);
 
   useEffect(() => {
     const savedPlaylist = localStorage.getItem('playlist');
@@ -16,6 +17,14 @@ function App() {
   useEffect(() => {
     localStorage.setItem('playlist', JSON.stringify(playlist));
   }, [playlist]);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
   const addSong = () => {
     const youtubeIdRegex = /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
@@ -49,6 +58,26 @@ function App() {
     setPlaylist(newPlaylist);
   };
 
+  const onPlayerStateChange = (event) => {
+    if (event.data === YouTube.PlayerState.PLAYING) {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      const currentVideoIndex = playlist.findIndex(video => video.youtubeId === currentVideo);
+      if (currentVideoIndex !== -1) {
+        const currentVideoData = playlist[currentVideoIndex];
+        timeoutRef.current = setTimeout(() => {
+          const nextVideoIndex = currentVideoIndex + 1;
+          if (nextVideoIndex < playlist.length) {
+            setCurrentVideo(playlist[nextVideoIndex].youtubeId);
+          } else {
+            setCurrentVideo(null);
+          }
+        }, currentVideoData.duration * 1000);
+      }
+    }
+  };
+
   const opts = {
     height: '390',
     width: '640',
@@ -77,7 +106,7 @@ function App() {
 
       {currentVideo && (
         <div className="mb-4">
-          <YouTube videoId={currentVideo} opts={opts} />
+          <YouTube videoId={currentVideo} opts={opts} onStateChange={onPlayerStateChange} />
         </div>
       )}
 
