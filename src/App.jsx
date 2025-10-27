@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import YouTube from 'react-youtube';
 
 function App() {
@@ -6,14 +6,31 @@ function App() {
   const [playlist, setPlaylist] = useState([]);
   const [currentVideo, setCurrentVideo] = useState(null);
 
+  useEffect(() => {
+    const savedPlaylist = localStorage.getItem('playlist');
+    if (savedPlaylist) {
+      setPlaylist(JSON.parse(savedPlaylist));
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem('playlist', JSON.stringify(playlist));
+  }, [playlist]);
+
   const handleAdd = () => {
     try {
-      const videoId = new URL(url).searchParams.get('v');
-      if (videoId && !playlist.find(video => video.id === videoId)) {
-        const newVideo = { id: videoId, title: `Video ${playlist.length + 1}` };
-        setPlaylist([...playlist, newVideo]);
+      const youtubeId = new URL(url).searchParams.get('v');
+      if (youtubeId && !playlist.find(video => video.youtubeId === youtubeId)) {
+        const newVideo = {
+          id: Date.now(),
+          youtubeId,
+          title: `Video ${playlist.length + 1}`,
+          duration: 0,
+        };
+        const newPlaylist = [...playlist, newVideo];
+        setPlaylist(newPlaylist);
         if (!currentVideo) {
-          setCurrentVideo(newVideo.id);
+          setCurrentVideo(newVideo.youtubeId);
         }
       }
       setUrl('');
@@ -61,7 +78,7 @@ function App() {
             <li
               key={video.id}
               className="cursor-pointer hover:text-blue-500"
-              onClick={() => setCurrentVideo(video.id)}
+              onClick={() => setCurrentVideo(video.youtubeId)}
             >
               {video.title}
             </li>
