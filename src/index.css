@@ -5,3 +5,28 @@
 body {
   @apply bg-gray-900 text-white;
 }
+
+/* YouTube 플레이어가 16:9 비율을 유지하도록 
+  Tailwind CSS 공식 플러그인 코드를 추가합니다.
+  (이게 없으면 aspect-w-16 클래스가 작동 안 할 수 있음)
+*/
+@layer components {
+  .aspect-w-16 {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 비율 */
+  }
+  .aspect-h-9 {
+    /* 이 클래스는 패딩을 설정하는 데 사용되었지만, 
+       실제 자식 요소를 절대 위치로 설정하는 것이 더 중요합니다. */
+  }
+  .aspect-w-16 > *,
+  .aspect-h-9 > * {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+}
