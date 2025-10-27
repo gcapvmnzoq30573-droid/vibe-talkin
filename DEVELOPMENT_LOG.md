@@ -49,11 +49,11 @@
 
 
 ### 6일차
-npm install 및 npm start를 반복하며 7일차에 발생한 postcss 및 tailwindcss 설정 오류(500 Internal Server Error)를 해결하기 위해 마지막까지 시도함.
+- npm install 및 npm start를 반복하며 7일차에 발생한 postcss 및 tailwindcss 설정 오류(500 Internal Server Error)를 해결하기 위해 마지막까지 시도함.
 
-node_modules 삭제 후 재설치, postcss.config.js 파일 재설정 (@tailwindcss/postcss 사용) 등 모든 방법을 동원함.
+- node_modules 삭제 후 재설치, postcss.config.js 파일 재설정 (@tailwindcss/postcss 사용) 등 모든 방법을 동원함.
 
-무위에 그침
+- "내가 만들고자 하는 프로그램은, 유튜브 영상을 바탕으로 플레이리스트를 따오고(주 개발 목적 중 하나가 자유롭게 노래 메들리를 만들기 위함), 플레이리스트를 저장해서 송출하고, 특정 영상은 송출 길이를 정해놓을 수 있는(예를 들면 1분 40초까지만 듣고 다음 노래 넘어가게 설정 가능) 그런 시스템을 원해."
 
 ### 7일차
 
