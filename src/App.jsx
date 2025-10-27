@@ -17,26 +17,25 @@ function App() {
     localStorage.setItem('playlist', JSON.stringify(playlist));
   }, [playlist]);
 
-  const handleAdd = () => {
-    try {
-      const youtubeId = new URL(url).searchParams.get('v');
-      if (youtubeId && !playlist.find(video => video.youtubeId === youtubeId)) {
-        const newVideo = {
-          id: Date.now(),
-          youtubeId,
-          title: `Video ${playlist.length + 1}`,
-          duration: 0,
-        };
-        const newPlaylist = [...playlist, newVideo];
-        setPlaylist(newPlaylist);
-        if (!currentVideo) {
-          setCurrentVideo(newVideo.youtubeId);
-        }
+  const addSong = () => {
+    const youtubeIdRegex = /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+    const match = url.match(youtubeIdRegex);
+    const youtubeId = match ? match[1] : null;
+
+    if (youtubeId && !playlist.find(video => video.youtubeId === youtubeId)) {
+      const newVideo = {
+        id: Date.now(),
+        youtubeId,
+        title: `Video ${playlist.length + 1}`,
+        duration: 30,
+      };
+      const newPlaylist = [...playlist, newVideo];
+      setPlaylist(newPlaylist);
+      if (!currentVideo) {
+        setCurrentVideo(newVideo.youtubeId);
       }
-      setUrl('');
-    } catch (error) {
-      console.error("Invalid YouTube URL", error);
     }
+    setUrl('');
   };
 
   const opts = {
@@ -59,7 +58,7 @@ function App() {
         />
         <button
           className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-r"
-          onClick={handleAdd}
+          onClick={addSong}
         >
           Add
         </button>
